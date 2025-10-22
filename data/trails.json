@@ -1,0 +1,16 @@
+{
+  "trails": [
+    {
+      "id": "athens_birth_of_democracy_trail",
+      "name": "Athens Birth of Democracy Trail",
+      "file": "data/athens_birth_of_democracy_trail.json",
+      "color": "#2b90ff",
+      "settings": {
+        "voice": "en-US",
+        "rate": 1.0,
+        "default_radius_m": 60,
+        "color": "#2b90ff"
+      }
+    }
+  ]
+}

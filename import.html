@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Import Trail (KML → JSON)</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    main{max-width:900px;margin:0 auto;padding:16px}
+    input,button{padding:10px;border-radius:10px;border:1px solid #2b394a;background:#1b2430;color:#fff}
+    #out{white-space:pre-wrap;background:#0f151d;border:1px solid #223042;border-radius:10px;padding:10px;margin-top:12px}
+    textarea{width:100%;min-height:180px;background:#0f151d;color:#fff;border:1px solid #223042;border-radius:10px;padding:10px}
+    label{display:block;margin:8px 0}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Import Trail (KML → JSON)</h1>
+    <p>Choose a .kml or .kmz file exported from Google My Maps. We'll create a JSON you can save into <code>data/</code> and then add an entry in <code>data/trails.json</code>.</p>
+    <label>Trail ID (no spaces): <input id="trailId" placeholder="e.g., monastiraki_walk"></label>
+    <label>Trail Name: <input id="trailName" placeholder="e.g., Monastiraki & Psyri Walk"></label>
+    <input type="file" id="file" accept=".kml,.kmz" />
+    <button id="go">Convert</button>
+
+    <h3>Result JSON (save as <code>data/TRAIL_ID.json</code>)</h3>
+    <textarea id="jsonOut" readonly></textarea>
+
+    <h3>Manifest Entry (add to <code>data/trails.json</code>)</h3>
+    <div id="out"></div>
+  </main>
+
+<script>
+function stripHTML(html){
+  const tmp = document.createElement('div'); tmp.innerHTML = html || '';
+  return tmp.textContent || tmp.innerText || '';
+}
+
+function parseKML(text){
+  const parser = new DOMParser();
+  const xml = parser.parseFromString(text, 'application/xml');
+  const placemarks = Array.from(xml.getElementsByTagNameNS('*','Placemark'));
+  const stops = [];
+  let id = 1;
+  placemarks.forEach(pm => {
+    const name = (pm.getElementsByTagNameNS('*','name')[0] || {}).textContent || 'Untitled Stop';
+    const descNode = pm.getElementsByTagNameNS('*','description')[0];
+    const descRaw = descNode ? descNode.textContent : '';
+    const desc = (descRaw||'').trim();
+    const images = Array.from(desc.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)).map(m => m[1]);
+    // coords: Point > coordinates (lon,lat,alt)
+    const c = pm.getElementsByTagNameNS('*','coordinates')[0];
+    let lat=null,lng=null;
+    if (c && c.textContent){
+      const first = c.textContent.trim().split(/\s+/)[0].split(',');
+      if (first.length>=2){ lng = parseFloat(first[0]); lat = parseFloat(first[1]); }
+    }
+    if (lat!=null && lng!=null){
+      stops.push({
+        id: id++,
+        title: name,
+        lat, lng,
+        radius_m: 60,
+        narration_text: stripHTML(desc) || name,
+        images
+      });
+    }
+  });
+  return stops;
+}
+
+document.getElementById('go').onclick = async () => {
+  const f = document.getElementById('file').files[0];
+  const trailId = document.getElementById('trailId').value.trim();
+  const trailName = document.getElementById('trailName').value.trim();
+  if (!f) return alert('Choose a KML/KMZ file.');
+  if (!trailId) return alert('Enter a Trail ID.');
+  if (!trailName) return alert('Enter a Trail Name.');
+  const buf = await f.arrayBuffer();
+  // Try as text (KML). If KMZ (zip), user should convert externally for now.
+  const text = new TextDecoder('utf-8').decode(buf);
+  const stops = parseKML(text);
+  const jsonOut = document.getElementById('jsonOut');
+  jsonOut.value = JSON.stringify(stops, null, 2);
+  const entry = {
+    id: trailId,
+    name: trailName,
+    file: `data/${trailId}.json`,
+    color: '#ff7a59'
+  };
+  document.getElementById('out').innerText = JSON.stringify(entry, null, 2);
+};
+</script>
+</body>
+</html>

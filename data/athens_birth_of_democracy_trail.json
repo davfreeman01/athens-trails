@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "title": "01. Acropolis Museum",
+    "lat": 37.9686,
+    "lng": 23.7284,
+    "radius_m": 60,
+    "narration_text": "Start point on Dionysiou Areopagitou pedestrian way.",
+    "images": []
+  },
+  {
+    "id": 2,
+    "title": "02. Odeon of Herodes Atticus",
+    "lat": 37.9708,
+    "lng": 23.7244,
+    "radius_m": 60,
+    "narration_text": "Restored Roman theatre on the Acropolis’ SW slope.",
+    "images": []
+  },
+  {
+    "id": 3,
+    "title": "03. Acropolis Main Entrance",
+    "lat": 37.970833,
+    "lng": 23.72611,
+    "radius_m": 60,
+    "narration_text": "Main gate/drop‑off area on the west side of the Acropolis.",
+    "images": []
+  },
+  {
+    "id": 4,
+    "title": "04. Socrates' Prison",
+    "lat": 37.96935,
+    "lng": 23.72076,
+    "radius_m": 60,
+    "narration_text": "Rock‑cut chambers on Philopappou; likely ancient domestic rooms.",
+    "images": []
+  },
+  {
+    "id": 5,
+    "title": "05. Philopappou Hill Viewpoint",
+    "lat": 37.9699,
+    "lng": 23.7193,
+    "radius_m": 60,
+    "narration_text": "Wide terrace with direct Parthenon views.",
+    "images": []
+  },
+  {
+    "id": 6,
+    "title": "06. Philopappos Monument",
+    "lat": 37.967,
+    "lng": 23.7195,
+    "radius_m": 60,
+    "narration_text": "2nd‑century CE mausoleum crowning the hill.",
+    "images": []
+  },
+  {
+    "id": 7,
+    "title": "07. St. Demetrios Loumbardiaris Church",
+    "lat": 37.970062,
+    "lng": 23.720286,
+    "radius_m": 60,
+    "narration_text": "9th‑century wooden‑roof basilica amid olive trees.",
+    "images": []
+  },
+  {
+    "id": 8,
+    "title": "08. The Pnyx - Bema",
+    "lat": 37.9715,
+    "lng": 23.7193,
+    "radius_m": 60,
+    "narration_text": "Assembly platform of ancient Athenian democracy.",
+    "images": []
+  },
+  {
+    "id": 9,
+    "title": "09. National Observatory of Athens",
+    "lat": 37.973333,
+    "lng": 23.72,
+    "radius_m": 60,
+    "narration_text": "1842 observatory and hillside viewpoint.",
+    "images": []
+  },
+  {
+    "id": 10,
+    "title": "10. Agia Marina Church",
+    "lat": 37.973702,
+    "lng": 23.718991,
+    "radius_m": 60,
+    "narration_text": "Greek Orthodox church beside the Observatory.",
+    "images": []
+  },
+  {
+    "id": 11,
+    "title": "11. Hidden Cafe with Acropolis View",
+    "lat": 37.974111,
+    "lng": 23.720056,
+    "radius_m": 60,
+    "narration_text": "Quiet spot with one of the best Acropolis views.",
+    "images": []
+  },
+  {
+    "id": 12,
+    "title": "12. Apostolou Pavlou Walkway and Flea Market",
+    "lat": 37.97556,
+    "lng": 23.71667,
+    "radius_m": 60,
+    "narration_text": "Pedestrian artery with stalls and artists.",
+    "images": []
+  },
+  {
+    "id": 13,
+    "title": "13. Thiseio Metro Station",
+    "lat": 37.97677,
+    "lng": 23.72033,
+    "radius_m": 60,
+    "narration_text": "Historic surface station — end of the walk.",
+    "images": []
+  },
+  {
+    "id": 14,
+    "title": "Walking Route",
+    "lat": 37.9686,
+    "lng": 23.7284,
+    "radius_m": 60,
+    "narration_text": "Walking Route",
+    "images": []
+  }
+]

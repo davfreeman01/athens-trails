@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Athens Birth of Democracy Trail</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#101418">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+</head>
+<body>
+  <header>
+    <h1>Athens Birth of Democracy Trail</h1>
+    <button id="installBtn" hidden>Install App</button>
+  </header>
+
+  <main>
+    <section id="status">
+      <div id="offlineStatus"></div>
+      <label>Trail: <select id="trailSelect"></select></label>
+      <div id="gpsStatus">📍 Waiting for GPS…</div>
+      <div id="connectionStatus">📶 Offline-ready</div>
+    </section>
+
+    <section id="controls">
+      <button id="offlineBtn">⬇︎ Download for offline</button>
+      <button id="startBtn">🔊 Start Tour (enable auto‑narration)</button>
+      <button id="prevBtn">◀︎ Prev</button>
+      <button id="playBtn">▶︎ Play Narration</button>
+      <button id="nextBtn">Next ▶︎</button>
+    </section>
+
+    <section id="mapWrap"><div id="map"></div></section>
+    <section id="stopInfo">
+      <h2 id="stopTitle">Loading stops…</h2>
+      <div id="distanceInfo"></div>
+      <p id="stopText"></p>
+      <div id="images"></div>
+    </section>
+
+    <section id="list">
+      <h3>Stops</h3>
+      <ol id="stopList"></ol>
+    </section>
+  </main>
+
+  <footer>
+    <small>Tip: Add this to your Home Screen for a native feel. Works offline once opened.</small>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</body>
+</html>
